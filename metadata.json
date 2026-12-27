@@ -1,0 +1,6 @@
+{
+  "name": "Akademi Damkar Khalid",
+  "description": "Website belajar berhitung dan Bahasa Indonesia bertema animasi pemadam kebakaran berwarna merah untuk Khalid.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

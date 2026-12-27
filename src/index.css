@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-damkar-50: #fef2f2;
+  --color-damkar-100: #fee2e2;
+  --color-damkar-200: #fecaca;
+  --color-damkar-300: #fca5a5;
+  --color-damkar-400: #f87171;
+  --color-damkar-500: #ef4444;
+  --color-damkar-600: #dc2626;
+  --color-damkar-700: #b91c1c;
+  --color-damkar-800: #991b1b;
+  --color-damkar-900: #7f1d1d;
+
+  --color-canvas-warm: #fff8f6;
+  --color-water-500: #0284c7;
+  --color-water-400: #38bdf8;
+  --color-rescue-amber: #f59e0b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fff8f6;
+    color: #1f1b1a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Damkar animated keyframes — compositor-only properties (transform, opacity) */
+@keyframes truck-drive {
+  0% {
+    transform: translateX(-180px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 180px));
+  }
+}
+
+@keyframes truck-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes wheel-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes beacon-flash {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes flame-sway {
+  0%, 100% {
+    transform: scaleY(1) skewX(0deg);
+  }
+  33% {
+    transform: scaleY(1.08) skewX(-3deg);
+  }
+  66% {
+    transform: scaleY(0.94) skewX(3deg);
+  }
+}
+
+@keyframes water-arc {
+  0% {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.85);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(18px) scale(1.05);
+  }
+}
+
+@keyframes celebrate-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(8px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes shake-soft {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+.animate-truck-drive {
+  animation: truck-drive 16s linear infinite;
+}
+
+.animate-truck-bounce {
+  animation: truck-bounce 0.55s ease-in-out infinite;
+}
+
+.animate-wheel-spin {
+  animation: wheel-spin 0.9s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-beacon-red {
+  animation: beacon-flash 0.85s ease-in-out infinite;
+}
+
+.animate-beacon-amber {
+  animation: beacon-flash 0.85s ease-in-out 0.42s infinite;
+}
+
+.animate-flame-sway {
+  animation: flame-sway 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.animate-water-arc {
+  animation: water-arc 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-celebrate-pop {
+  animation: celebrate-pop 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3.4s ease-in-out infinite;
+}
+
+.animate-shake-soft {
+  animation: shake-soft 0.36s ease-in-out;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-truck-drive,
+  .animate-truck-bounce,
+  .animate-wheel-spin,
+  .animate-beacon-red,
+  .animate-beacon-amber,
+  .animate-flame-sway,
+  .animate-water-arc,
+  .animate-celebrate-pop,
+  .animate-gentle-float,
+  .animate-shake-soft {
+    animation: none !important;
+  }
+}
